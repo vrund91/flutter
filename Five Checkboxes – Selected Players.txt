@@ -1,0 +1,1034 @@
+Five Checkboxes – Selected Players
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  Map<String, bool> players = {
+    "Virat Kohli": false,
+    "Rohit Sharma": false,
+    "MS Dhoni": false,
+    "Hardik Pandya": false,
+    "Jasprit Bumrah": false,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    List<String> selected = players.entries
+        .where((e) => e.value)
+        .map((e) => e.key)
+        .toList();
+
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Checkbox Demo")),
+        body: Column(
+          children: [
+            ...players.keys.map((name) {
+              return CheckboxListTile(
+                title: Text(name),
+                value: players[name],
+                onChanged: (value) {
+                  setState(() {
+                    players[name] = value!;
+                  });
+                },
+              );
+            }),
+            Text(
+              "Selected Players: ${selected.join(", ")}",
+              style: const TextStyle(fontSize: 18),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Radio Button – Choose Course
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  String course = "Flutter";
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Radio Demo")),
+        body: Column(
+          children: [
+            const Text("Choose Course:", style: TextStyle(fontSize: 20)),
+            RadioListTile(
+              title: const Text("FullStack"),
+              value: "FullStack",
+              groupValue: course,
+              onChanged: (value) => setState(() => course = value!),
+            ),
+            RadioListTile(
+              title: const Text("PHP"),
+              value: "PHP",
+              groupValue: course,
+              onChanged: (value) => setState(() => course = value!),
+            ),
+            RadioListTile(
+              title: const Text("Flutter"),
+              value: "Flutter",
+              groupValue: course,
+              onChanged: (value) => setState(() => course = value!),
+            ),
+            RadioListTile(
+              title: const Text("Python"),
+              value: "Python",
+              groupValue: course,
+              onChanged: (value) => setState(() => course = value!),
+            ),
+            Text("Your Selected Course is: $course",
+                style: const TextStyle(fontSize: 20)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Two Tabs with Row and Column Images
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  Widget imageBox() {
+    return Image.network(
+      "https://picsum.photos/100",
+      width: 100,
+      height: 100,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text("Tab Demo"),
+            bottom: const TabBar(
+              tabs: [
+                Tab(text: "Row"),
+                Tab(text: "Column"),
+              ],
+            ),
+          ),
+          body: TabBarView(
+            children: [
+              Container(
+                color: Colors.orange.shade100,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    imageBox(),
+                    imageBox(),
+                    imageBox(),
+                  ],
+                ),
+              ),
+              Container(
+                color: Colors.green.shade100,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    imageBox(),
+                    const SizedBox(height: 10),
+                    imageBox(),
+                    const SizedBox(height: 10),
+                    imageBox(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Image Slider
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  carousel_slider: ^5.0.0
+
+
+import 'package:flutter/material.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  final List<String> images = const [
+    "https://picsum.photos/400/200?1",
+    "https://picsum.photos/400/200?2",
+    "https://picsum.photos/400/200?3",
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Image Slider")),
+        body: Center(
+          child: CarouselSlider(
+            options: CarouselOptions(
+              height: 200,
+              autoPlay: true,
+              enlargeCenterPage: true,
+            ),
+            items: images.map((img) {
+              return Image.network(img, fit: BoxFit.cover, width: double.infinity);
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+20 Checkboxes + GridView 10 Icons
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  List<bool> checked = List.generate(20, (index) => false);
+
+  final icons = [
+    Icons.home,
+    Icons.person,
+    Icons.phone,
+    Icons.email,
+    Icons.camera,
+    Icons.music_note,
+    Icons.book,
+    Icons.car_rental,
+    Icons.school,
+    Icons.settings,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("ListView & GridView")),
+        body: Column(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                itemCount: 20,
+                itemBuilder: (context, index) {
+                  return CheckboxListTile(
+                    title: Text("Item ${index + 1}"),
+                    value: checked[index],
+                    onChanged: (value) {
+                      setState(() {
+                        checked[index] = value!;
+                      });
+                    },
+                  );
+                },
+              ),
+            ),
+            Expanded(
+              child: GridView.builder(
+                itemCount: 10,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                ),
+                itemBuilder: (context, index) {
+                  return Card(
+                    child: Icon(icons[index], size: 40),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Table Widget
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  TableRow row(String id, String name, String course) {
+    return TableRow(
+      children: [
+        Padding(padding: const EdgeInsets.all(8), child: Text(id)),
+        Padding(padding: const EdgeInsets.all(8), child: Text(name)),
+        Padding(padding: const EdgeInsets.all(8), child: Text(course)),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Table Widget")),
+        body: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Table(
+            border: TableBorder.all(),
+            children: [
+              row("ID", "Name", "Course"),
+              row("1", "Ravi", "Flutter"),
+              row("2", "Amit", "PHP"),
+              row("3", "Neha", "Python"),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+10. DataTable Widget
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    List<Map<String, String>> students = [
+      {"id": "1", "name": "Ravi", "course": "Flutter"},
+      {"id": "2", "name": "Amit", "course": "PHP"},
+      {"id": "3", "name": "Neha", "course": "Python"},
+    ];
+
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("DataTable Widget")),
+        body: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: DataTable(
+            border: TableBorder.all(),
+            columns: const [
+              DataColumn(label: Text("ID")),
+              DataColumn(label: Text("Name")),
+              DataColumn(label: Text("Course")),
+            ],
+            rows: students.map((s) {
+              return DataRow(
+                cells: [
+                  DataCell(Text(s["id"]!)),
+                  DataCell(Text(s["name"]!)),
+                  DataCell(Text(s["course"]!)),
+                ],
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+12. GridView Widget
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  final icons = const [
+    Icons.home,
+    Icons.person,
+    Icons.phone,
+    Icons.email,
+    Icons.camera,
+    Icons.music_note,
+    Icons.book,
+    Icons.school,
+    Icons.settings,
+    Icons.favorite,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("GridView Demo")),
+        body: GridView.builder(
+          itemCount: icons.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+          ),
+          itemBuilder: (context, index) {
+            return Card(
+              color: Colors.blue.shade100,
+              child: Icon(icons[index], size: 40),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+
+1. Video Player
+
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  video_player: ^2.9.2
+
+main.dart
+
+import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late VideoPlayerController controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = VideoPlayerController.networkUrl(
+      Uri.parse("https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4"),
+    )..initialize().then((_) {
+        setState(() {});
+      });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Video Player")),
+        body: Center(
+          child: controller.value.isInitialized
+              ? AspectRatio(
+                  aspectRatio: controller.value.aspectRatio,
+                  child: VideoPlayer(controller),
+                )
+              : const CircularProgressIndicator(),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            setState(() {
+              controller.value.isPlaying
+                  ? controller.pause()
+                  : controller.play();
+            });
+          },
+          child: Icon(
+            controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+2. Current Location
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  geolocator: ^13.0.1
+
+Android Permission
+
+android/app/src/main/AndroidManifest.xml
+
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
+main.dart
+import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  String location = "Press button to get location";
+
+  Future<void> getLocation() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+    if (!serviceEnabled) {
+      setState(() {
+        location = "Location service is disabled";
+      });
+      return;
+    }
+
+    LocationPermission permission = await Geolocator.requestPermission();
+
+    if (permission == LocationPermission.denied) {
+      setState(() {
+        location = "Location permission denied";
+      });
+      return;
+    }
+
+    Position position = await Geolocator.getCurrentPosition();
+
+    setState(() {
+      location =
+          "Latitude: ${position.latitude}\nLongitude: ${position.longitude}";
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Current Location")),
+        body: Center(
+          child: Text(location, style: const TextStyle(fontSize: 20)),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: getLocation,
+          child: const Icon(Icons.location_on),
+        ),
+      ),
+    );
+  }
+}
+
+
+3. Google Map with Latitude and Longitude
+
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_maps_flutter: ^2.9.0
+
+main.dart
+
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  final LatLng myLocation = const LatLng(23.0225, 72.5714);
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Google Map")),
+        body: GoogleMap(
+          initialCameraPosition: CameraPosition(
+            target: myLocation,
+            zoom: 14,
+          ),
+          markers: {
+            Marker(
+              markerId: const MarkerId("myMarker"),
+              position: myLocation,
+              infoWindow: const InfoWindow(title: "Ahmedabad"),
+            ),
+          },
+        ),
+      ),
+    );
+  }
+}
+
+Android API Key
+
+Add in android/app/src/main/AndroidManifest.xml inside <application>:
+
+<meta-data
+    android:name="com.google.android.geo.API_KEY"
+    android:value="YOUR_GOOGLE_MAP_API_KEY"/>
+
+4. Google Login
+
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  google_sign_in: ^6.2.1
+
+main.dart
+
+import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  User? user;
+
+  Future<void> googleLogin() async {
+    final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+
+    if (googleUser == null) return;
+
+    final GoogleSignInAuthentication googleAuth =
+        await googleUser.authentication;
+
+    final credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    UserCredential userCredential =
+        await FirebaseAuth.instance.signInWithCredential(credential);
+
+    setState(() {
+      user = userCredential.user;
+    });
+  }
+
+  Future<void> logout() async {
+    await GoogleSignIn().signOut();
+    await FirebaseAuth.instance.signOut();
+
+    setState(() {
+      user = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Google Login")),
+        body: Center(
+          child: user == null
+              ? ElevatedButton(
+                  onPressed: googleLogin,
+                  child: const Text("Login with Google"),
+                )
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text("Welcome ${user!.displayName}"),
+                    Text(user!.email ?? ""),
+                    ElevatedButton(
+                      onPressed: logout,
+                      child: const Text("Logout"),
+                    ),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+
+5. Hero Animation
+
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  final String imageUrl = "https://picsum.photos/300";
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: FirstPage(imageUrl: imageUrl),
+    );
+  }
+}
+
+class FirstPage extends StatelessWidget {
+  final String imageUrl;
+
+  const FirstPage({super.key, required this.imageUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Hero First Page")),
+      body: Center(
+        child: GestureDetector(
+          child: Hero(
+            tag: "imageHero",
+            child: Image.network(imageUrl, width: 150, height: 150),
+          ),
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SecondPage(imageUrl: imageUrl),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class SecondPage extends StatelessWidget {
+  final String imageUrl;
+
+  const SecondPage({super.key, required this.imageUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Hero Second Page")),
+      body: Center(
+        child: Hero(
+          tag: "imageHero",
+          child: Image.network(imageUrl, width: 300, height: 300),
+        ),
+      ),
+    );
+  }
+}
+
+6. HTTP Package with Live API
+
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+
+main.dart
+
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  List posts = [];
+
+  Future<void> getData() async {
+    var url = Uri.parse("https://jsonplaceholder.typicode.com/posts");
+
+    var response = await http.get(url);
+
+    setState(() {
+      posts = jsonDecode(response.body);
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getData();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("HTTP Live API")),
+        body: posts.isEmpty
+            ? const Center(child: CircularProgressIndicator())
+            : ListView.builder(
+                itemCount: posts.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    leading: Text("${posts[index]["id"]}"),
+                    title: Text(posts[index]["title"]),
+                    subtitle: Text(posts[index]["body"]),
+                  );
+                },
+              ),
+      ),
+    );
+  }
+}
+
+7. Firebase Cloud Firestore CRUD
+
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^3.6.0
+  cloud_firestore: ^5.4.4
+
+main.dart
+
+import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  final CollectionReference students =
+      FirebaseFirestore.instance.collection("students");
+
+  void addStudent() {
+    students.add({
+      "name": "Ravi",
+      "course": "Flutter",
+    });
+  }
+
+  void updateStudent(String id) {
+    students.doc(id).update({
+      "name": "Updated Ravi",
+      "course": "Advanced Flutter",
+    });
+  }
+
+  void deleteStudent(String id) {
+    students.doc(id).delete();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: const Text("Firestore CRUD")),
+        floatingActionButton: FloatingActionButton(
+          onPressed: addStudent,
+          child: const Icon(Icons.add),
+        ),
+        body: StreamBuilder(
+          stream: students.snapshots(),
+          builder: (context, snapshot) {
+            if (!snapshot.hasData) {
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            var docs = snapshot.data!.docs;
+
+            return ListView.builder(
+              itemCount: docs.length,
+              itemBuilder: (context, index) {
+                var data = docs[index].data() as Map<String, dynamic>;
+
+                return ListTile(
+                  title: Text(data["name"]),
+                  subtitle: Text(data["course"]),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        onPressed: () => updateStudent(docs[index].id),
+                        icon: const Icon(Icons.edit),
+                      ),
+                      IconButton(
+                        onPressed: () => deleteStudent(docs[index].id),
+                        icon: const Icon(Icons.delete),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+
+8. Provider State Management
+
+pubspec.yaml
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+
+main.dart
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => CounterProvider(),
+      child: const MyApp(),
+    ),
+  );
+}
+
+class CounterProvider extends ChangeNotifier {
+  int count = 0;
+
+  void increment() {
+    count++;
+    notifyListeners();
+  }
+
+  void decrement() {
+    count--;
+    notifyListeners();
+  }
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: CounterPage(),
+    );
+  }
+}
+
+class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = Provider.of<CounterProvider>(context);
+
+    return Scaffold(
+      appBar: AppBar(title: const Text("Provider Demo")),
+      body: Center(
+        child: Text(
+          "Count: ${provider.count}",
+          style: const TextStyle(fontSize: 30),
+        ),
+      ),
+      floatingActionButton: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            onPressed: provider.increment,
+            child: const Icon(Icons.add),
+          ),
+          const SizedBox(height: 10),
+          FloatingActionButton(
+            onPressed: provider.decrement,
+            child: const Icon(Icons.remove),
+          ),
+        ],
+      ),
+    );
+  }
+}
